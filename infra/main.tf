@@ -30,6 +30,11 @@ resource "google_service_account" "gbfs_validator_service_account" {
   display_name = "GBFS Validator Service Account (${var.environment})"
 }
 
+# Mobility Database project of the same environment, where the daily GBFS validation runs.
+locals {
+  mobility_database_project_id = "mobility-feeds-${var.environment}"
+}
+
 # CI/CD: The deployer service account data source was removed. The deployer SA email
 # is now passed in via var.deployer_service_account (populated from vars.tfvars at
 # runtime), which allows each environment to use its own project's SA without
@@ -42,6 +47,7 @@ module "cloud_run" {
   gbfs_api_image_version               = var.gbfs_api_image_version
   artifact_registry_repo               = var.artifact_registry_repo
   edge_service_account_email           = google_service_account.gbfs_edge_service_account.email
+  pipeline_service_account_email       = "functions-service-account@${local.mobility_database_project_id}.iam.gserviceaccount.com"
   allow_unauthenticated                = var.legacy_load_balancer_enabled
 }
 

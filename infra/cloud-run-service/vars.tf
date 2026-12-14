@@ -76,6 +76,11 @@ variable "edge_service_account_email" {
   description = "Service account the Cloudflare Worker uses to invoke the Cloud Run service"
 }
 
+variable "pipeline_service_account_email" {
+  type        = string
+  description = "Mobility Database service account that runs the daily GBFS validation"
+}
+
 variable "allow_unauthenticated" {
   type        = bool
   description = "Keep the public (allUsers) invoker, needed by the legacy load balancer during the Cloudflare edge cutover"

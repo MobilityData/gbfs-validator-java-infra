@@ -66,7 +66,7 @@ Other changes: Swagger UI is off on Cloud Run (docs move to [GitHub Pages](https
 
 ## After
 
-- [ ] Set `legacy_load_balancer_enabled = false` and deploy. The run.app URL then returns 403 to anyone but the Worker.
+- [ ] Set `legacy_load_balancer_enabled = false` and deploy. The run.app URL then returns 403 to anyone but the Worker and the Mobility Database daily validation (`functions-service-account`).
 - [ ] Delete the old static IPs and certificates (they keep billing), then remove their creation from `scripts/setup-environment.sh` (rerunning it recreates them):
 
   ```bash
