@@ -130,3 +130,14 @@ resource "google_cloud_run_service_iam_member" "gbfs_validator_edge_invoker" {
   role     = "roles/run.invoker"
   member   = "serviceAccount:${var.edge_service_account_email}"
 }
+
+# The Mobility Database daily GBFS validation (gbfs_validator functions in
+# MobilityData/mobility-feed-api) calls the run.app URL directly with an ID token, so it is not
+# subject to the Worker's per-IP rate limit.
+resource "google_cloud_run_service_iam_member" "gbfs_validator_pipeline_invoker" {
+  project  = var.project_id
+  location = var.gcp_region
+  service  = google_cloud_run_v2_service.gbfs_validator_api.name
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${var.pipeline_service_account_email}"
+}
